@@ -2428,7 +2428,7 @@ function PersonalizedRoadmap() {
 
       <div className="roadmap-topbar">
         <button
-          className="roadmap-back-button"
+          className="back-btn"
           onClick={() => navigate("/dashboard")}
           type="button"
         >
@@ -2756,7 +2756,7 @@ function PersonalizedRoadmap() {
               View Your Badges
             </button>
 
-            <button onClick={() => navigate("/dashboard")} type="button">
+            <button className="back-btn" onClick={() => navigate("/dashboard")} type="button">
               Back to Dashboard
               <ArrowRight size={18} />
             </button>

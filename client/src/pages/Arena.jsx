@@ -437,7 +437,7 @@ function Arena() {
         <section>
           <Link
             to="/dashboard"
-            className="mb-5 inline-flex items-center gap-2 font-semibold text-primary-600 hover:text-primary-700"
+            className="back-btn"
           >
             <ArrowLeft size={18} />
             Back to Dashboard

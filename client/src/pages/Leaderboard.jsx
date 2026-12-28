@@ -69,7 +69,7 @@ function Leaderboard() {
 
         <button
           onClick={() => navigate("/dashboard")}
-          className="mb-8 flex items-center gap-2 font-semibold text-slate-600 hover:text-primary-600"
+          className="back-btn"
         >
           <ArrowLeft size={18} />
           Back to Dashboard

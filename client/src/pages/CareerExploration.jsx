@@ -156,7 +156,7 @@ function CareerExploration() {
         <button
           type="button"
           onClick={() => navigate("/dashboard")}
-          className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-slate-600 transition hover:text-primary-600"
+          className="back-btn"
         >
           ← Back to Dashboard
         </button>

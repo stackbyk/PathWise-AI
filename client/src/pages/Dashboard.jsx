@@ -1,8 +1,11 @@
+import { TechScramble, SkillSudoku } from "../components/MiniGames";
 import { useEffect, useState, useCallback } from "react";
 import { useAuth } from "../context/AuthContext";
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
-import FunnyMessage from "../components/FunnyMessage";
+import WisdomCards from "../components/WisdomCards";
+import Certificates from "../components/Certificates";
+import Chatbot, { SavedChats } from "../components/Chatbot";
 
 import {
   Target,
@@ -890,17 +893,6 @@ function Dashboard() {
   /* =====================================================
      MOTIVATION
   ===================================================== */
-
-  const quotes = [
-    "Small progress every day creates extraordinary results. 🚀",
-    "You don't need to be perfect. You just need to keep going. 💪",
-    "Every skill you complete makes your future stronger. 🌱",
-    "Your future self will thank you for what you learn today. 🔥",
-    "One more skill. One more step. One step closer to your dream career. 🎯",
-  ];
-
-  const quote = quotes[new Date().getDate() % quotes.length];
-
   /* =====================================================
      DISPLAY NAME
   ===================================================== */
@@ -927,8 +919,9 @@ function Dashboard() {
   return (
     <div className="min-h-screen bg-slate-50">
       <Navbar />
+      <Chatbot />
 
-      <main className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-7xl space-y-4 px-3 py-4 sm:px-4">
         {/* =================================================
             WELCOME
         ================================================= */}
@@ -938,7 +931,7 @@ function Dashboard() {
             Your Career Dashboard
           </p>
 
-          <h1 className="text-3xl font-bold text-slate-900 md:text-4xl">
+          <h1 className="text-2xl font-bold text-slate-900 md:text-3xl">
             Welcome back, {displayName}! 👋
           </h1>
 
@@ -951,109 +944,17 @@ function Dashboard() {
             WISDOM + MOTIVATION
         ================================================= */}
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {/* DEVELOPER WISDOM */}
-
-          <section className="group relative overflow-hidden rounded-3xl border border-indigo-200 bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 p-8 shadow-xl transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl sm:p-10">
-            <div className="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-white/10 blur-3xl animate-pulse" />
-
-            <div
-              className="absolute -bottom-12 -left-12 h-40 w-40 rounded-full bg-yellow-300/10 blur-3xl animate-pulse"
-              style={{
-                animationDelay: "1s",
-              }}
-            />
-
-            <div className="pointer-events-none absolute left-8 top-5 text-3xl font-bold text-white/20 animate-bounce">
-              {"</>"}
-            </div>
-
-            <div
-              className="pointer-events-none absolute bottom-5 right-8 text-3xl font-bold text-white/20 animate-bounce"
-              style={{
-                animationDelay: "0.8s",
-              }}
-            >
-              {"{ }"}
-            </div>
-
-            <div className="relative z-10 flex flex-col items-center text-center">
-              <div className="mb-4 text-5xl drop-shadow-lg transition-transform duration-500 group-hover:scale-110">
-                😂
-              </div>
-
-              <p className="text-xs font-bold tracking-[0.25em] text-indigo-100 sm:text-sm">
-                DEVELOPER WISDOM
-              </p>
-
-              <div className="mt-5">
-                <FunnyMessage />
-              </div>
-
-              <p className="mt-5 text-sm font-medium text-indigo-100 sm:text-base">
-                Keep coding. Keep debugging. Keep building. 💻✨
-              </p>
-
-              <div className="mt-6 h-1 w-20 rounded-full bg-white/70 animate-pulse" />
-            </div>
-          </section>
-
-          {/* DAILY MOTIVATION */}
-
-          <section className="group relative overflow-hidden rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 p-8 shadow-xl transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl sm:p-10">
-            <div className="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-white/10 blur-3xl animate-pulse" />
-
-            <div
-              className="absolute -bottom-12 -left-12 h-40 w-40 rounded-full bg-cyan-300/10 blur-3xl animate-pulse"
-              style={{
-                animationDelay: "1s",
-              }}
-            />
-
-            <div className="pointer-events-none absolute left-8 top-5 text-3xl font-bold text-white/20 animate-bounce">
-              ✦
-            </div>
-
-            <div
-              className="pointer-events-none absolute bottom-5 right-8 text-3xl font-bold text-white/20 animate-bounce"
-              style={{
-                animationDelay: "0.8s",
-              }}
-            >
-              ✨
-            </div>
-
-            <div className="relative z-10 flex flex-col items-center text-center">
-              <div className="mb-4 text-5xl drop-shadow-lg transition-transform duration-500 group-hover:scale-110">
-                🧠
-              </div>
-
-              <p className="text-xs font-bold tracking-[0.25em] text-blue-100 sm:text-sm">
-                DAILY MOTIVATION
-              </p>
-
-              <h2 className="mt-4 max-w-2xl text-xl font-extrabold leading-relaxed text-white sm:text-2xl">
-                “{quote}”
-              </h2>
-
-              <p className="mt-5 text-sm font-medium leading-relaxed text-blue-100 sm:text-base">
-                Keep showing up. Your dream career is built one skill at a time.
-                🚀
-              </p>
-
-              <div className="mt-6 h-1 w-20 rounded-full bg-white/70 animate-pulse" />
-            </div>
-          </section>
-        </div>
+        <WisdomCards />
 
         {/* =================================================
             CAREER
         ================================================= */}
 
-        <section className="rounded-2xl bg-gradient-to-r from-primary-600 to-indigo-700 p-6 text-white shadow-xl md:p-8">
+        <section className="w-full rounded-xl bg-gradient-to-r from-primary-600 to-indigo-700 px-4 py-3 text-white shadow-md sm:mx-auto sm:w-fit">
+          {" "}
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div>
-              <div className="mb-3 flex items-center gap-2">
+              <div className="mb-1 flex items-center gap-2">
                 <Target size={22} />
                 <span className="font-medium">Your Target Career</span>
               </div>
@@ -1062,7 +963,7 @@ function Dashboard() {
                 {selectedCareer}
               </h2>
 
-              <p className="mt-2 text-indigo-100">
+              <p className="text-sm text-indigo-100">
                 Your personalized learning roadmap is ready.
               </p>
             </div>
@@ -1217,351 +1118,227 @@ function Dashboard() {
             MAIN CONTENT
         ================================================= */}
 
-        <section className="grid gap-6 lg:grid-cols-3">
-          {/* =================================================
-              SKILLS
-          ================================================= */}
-
-          <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-md lg:col-span-2">
-            {/* HEADER */}
-
-            <div className="mb-3 flex items-center justify-between">
-              <div>
-                <h2 className="text-lg font-bold text-slate-900">
-                  Your Skills
-                </h2>
-
-                <p className="text-xs text-slate-500">
-                  Track your progress toward your target career.
-                </p>
-              </div>
-
-              <Brain className="text-primary-600" size={21} />
-            </div>
-
-            {/* EMPTY STATE */}
-
-            {skills.length === 0 ? (
-              <div className="flex items-center justify-between rounded-xl bg-slate-50 px-4 py-3">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-100">
-                    <Brain className="text-primary-600" size={18} />
-                  </div>
-
-                  <div>
-                    <p className="text-sm font-semibold text-slate-700">
-                      No skills added yet
-                    </p>
-
-                    <p className="text-xs text-slate-500">
-                      Add skills to track your progress.
-                    </p>
-                  </div>
-                </div>
-
-                <Link
-                  to="/profile"
-                  className="shrink-0 text-xs font-semibold text-primary-600 transition hover:text-primary-700"
-                >
-                  Add Skills →
-                </Link>
-              </div>
-            ) : (
-              <div className="space-y-3">
-                {skills.map((skill) => (
-                  <div key={skill.name}>
-                    <div className="mb-1.5 flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        {skill.completed ? (
-                          <CheckCircle2 size={16} className="text-green-500" />
-                        ) : (
-                          <Circle size={16} className="text-slate-300" />
-                        )}
-
-                        <span className="text-sm font-medium text-slate-700">
-                          {skill.name}
-                        </span>
-                      </div>
-
-                      <span className="text-xs font-semibold text-slate-600">
-                        {skill.progress}%
-                      </span>
-                    </div>
-
-                    <div className="h-1.5 overflow-hidden rounded-full bg-slate-100">
-                      <div
-                        className="h-full rounded-full bg-primary-600 transition-all"
-                        style={{
-                          width: `${Math.min(
-                            Math.max(skill.progress, 0),
-                            100,
-                          )}%`,
-                        }}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {/* ASSESSMENT */}
-
-            <Link
-              to="/skill-assessment"
-              className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary-600 transition hover:text-primary-700"
-            >
-              Take Skill Assessment
-              <ArrowRight size={14} />
-            </Link>
-          </div>
+        <section className="grid gap-6 lg:grid-cols-2">
+          {/* RESUME ANALYZER */}
+          <Link
+            to="/resume-analyzer"
+            className="flex flex-col justify-center rounded-2xl bg-gradient-to-br from-cyan-600 via-blue-700 to-indigo-800 p-8 text-white shadow-xl transition hover:-translate-y-1"
+          >
+            <FileText size={40} />
+            <h2 className="mt-4 text-3xl font-extrabold">Resume Analyzer</h2>
+            <p className="mt-3 text-blue-100">
+              Get your ATS score, career match, skill gaps and AI suggestions.
+            </p>
+            <span className="mt-6 inline-flex items-center gap-2 self-start rounded-xl bg-white px-5 py-3 font-bold text-indigo-800">
+              Analyze My Resume
+              <ArrowRight size={18} />
+            </span>
+          </Link>
 
           {/* =================================================
-              RIGHT SIDE
-          ================================================= */}
-
-          <div className="space-y-6">
-            {/* =================================================
-                RESUME ANALYZER
-            ================================================= */}
-
-            <Link
-              to="/resume-analyzer"
-              className="group relative overflow-hidden rounded-2xl border border-cyan-500/20 bg-gradient-to-br from-cyan-500/10 via-slate-900 to-indigo-500/10 p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/40 hover:shadow-xl"
-            >
-              <div className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-cyan-500/10 blur-3xl transition group-hover:bg-cyan-400/15" />
-
-              <div className="relative flex items-start justify-between gap-4">
-                <div>
-                  <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-500/20 bg-cyan-500/10">
-                    <FileText className="text-cyan-400" size={23} />
-                  </div>
-
-                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-400">
-                    AI Career Intelligence
-                  </p>
-
-                  <h2 className="mt-1 text-xl font-bold text-slate-900 dark:text-white">
-                    Resume Analyzer
-                  </h2>
-
-                  <p className="mt-2 max-w-sm text-sm text-slate-500 dark:text-slate-400">
-                    Upload your resume and get ATS scoring, career matching,
-                    skill gaps and AI-powered improvement suggestions.
-                  </p>
-                </div>
-
-                <div className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-500 text-slate-950 transition-transform group-hover:translate-x-1">
-                  <ArrowRight size={19} />
-                </div>
-              </div>
-
-              <div className="relative mt-5 inline-flex items-center gap-2 text-sm font-bold text-cyan-400">
-                Analyze Your Resume
-                <ArrowRight size={16} />
-              </div>
-            </Link>
-
-            {/* =================================================
                 CAREER QUEST
             ================================================= */}
 
-            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-950 via-indigo-900 to-purple-900 p-6 text-white shadow-xl">
-              <div className="relative flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <div className="rounded-xl bg-white/10 p-2">
-                    <Gamepad2 size={21} className="text-purple-200" />
-                  </div>
-
-                  <span className="text-sm font-bold tracking-wide">
-                    CAREER QUEST
-                  </span>
+          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-950 via-indigo-900 to-purple-900 p-6 text-white shadow-xl">
+            <div className="relative flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <div className="rounded-xl bg-white/10 p-2">
+                  <Gamepad2 size={21} className="text-purple-200" />
                 </div>
 
-                <Sparkles size={20} className="text-yellow-300" />
+                <span className="text-sm font-bold tracking-wide">
+                  CAREER QUEST
+                </span>
               </div>
 
-              <div className="relative mt-5">
-                <h3 className="text-2xl font-extrabold">
-                  Level Up Your Future
-                </h3>
-
-                <p className="mt-2 text-sm text-indigo-200">{questMessage}</p>
-              </div>
-
-              <div className="relative mt-5 flex items-center gap-3">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-indigo-500 shadow-lg">
-                  <span className="text-xl font-extrabold">{level}</span>
-                </div>
-
-                <div>
-                  <p className="font-bold">{levelName}</p>
-
-                  <p className="text-xs text-indigo-200">{xp} XP earned</p>
-                </div>
-              </div>
-
-              <div className="relative mt-5">
-                <div className="mb-2 flex justify-between text-xs">
-                  <span className="text-indigo-200">Next Level</span>
-
-                  <span className="font-bold">{remainingXP} XP left</span>
-                </div>
-
-                <div className="h-2.5 overflow-hidden rounded-full bg-white/10">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-violet-400 to-purple-300 transition-all duration-500"
-                    style={{
-                      width: `${levelProgress}%`,
-                    }}
-                  />
-                </div>
-              </div>
-
-              <div className="relative mt-5 grid grid-cols-3 gap-2">
-                <div className="rounded-xl bg-white/10 p-3 text-center">
-                  <Rocket size={17} className="mx-auto mb-1 text-purple-200" />
-
-                  <p className="text-lg font-bold">{roadmapProgress}%</p>
-
-                  <p className="text-[10px] text-indigo-200">Quest</p>
-                </div>
-
-                <div className="rounded-xl bg-white/10 p-3 text-center">
-                  <CheckCircle2
-                    size={17}
-                    className="mx-auto mb-1 text-green-300"
-                  />
-
-                  <p className="text-lg font-bold">{completedSkills}</p>
-
-                  <p className="text-[10px] text-indigo-200">Skills</p>
-                </div>
-
-                <div className="rounded-xl bg-white/10 p-3 text-center">
-                  <Flame size={17} className="mx-auto mb-1 text-orange-300" />
-
-                  <p className="text-lg font-bold">{streak}</p>
-
-                  <p className="text-[10px] text-indigo-200">Streak</p>
-                </div>
-              </div>
-
-              <Link
-                to="/roadmap"
-                className="relative mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-bold text-indigo-800 transition hover:bg-indigo-50"
-              >
-                Continue Quest
-                <ArrowRight size={17} />
-              </Link>
+              <Sparkles size={20} className="text-yellow-300" />
             </div>
 
-            {/* =================================================
+            <div className="relative mt-5">
+              <h3 className="text-2xl font-extrabold">Level Up Your Future</h3>
+
+              <p className="mt-2 text-sm text-indigo-200">{questMessage}</p>
+            </div>
+
+            <div className="relative mt-5 flex items-center gap-3">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-indigo-500 shadow-lg">
+                <span className="text-xl font-extrabold">{level}</span>
+              </div>
+
+              <div>
+                <p className="font-bold">{levelName}</p>
+
+                <p className="text-xs text-indigo-200">{xp} XP earned</p>
+              </div>
+            </div>
+
+            <div className="relative mt-5">
+              <div className="mb-2 flex justify-between text-xs">
+                <span className="text-indigo-200">Next Level</span>
+
+                <span className="font-bold">{remainingXP} XP left</span>
+              </div>
+
+              <div className="h-2.5 overflow-hidden rounded-full bg-white/10">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-violet-400 to-purple-300 transition-all duration-500"
+                  style={{
+                    width: `${levelProgress}%`,
+                  }}
+                />
+              </div>
+            </div>
+
+            <div className="relative mt-5 grid grid-cols-3 gap-2">
+              <div className="rounded-xl bg-white/10 p-3 text-center">
+                <Rocket size={17} className="mx-auto mb-1 text-purple-200" />
+
+                <p className="text-lg font-bold">{roadmapProgress}%</p>
+
+                <p className="text-[10px] text-indigo-200">Quest</p>
+              </div>
+
+              <div className="rounded-xl bg-white/10 p-3 text-center">
+                <CheckCircle2
+                  size={17}
+                  className="mx-auto mb-1 text-green-300"
+                />
+
+                <p className="text-lg font-bold">{completedSkills}</p>
+
+                <p className="text-[10px] text-indigo-200">Skills</p>
+              </div>
+
+              <div className="rounded-xl bg-white/10 p-3 text-center">
+                <Flame size={17} className="mx-auto mb-1 text-orange-300" />
+
+                <p className="text-lg font-bold">{streak}</p>
+
+                <p className="text-[10px] text-indigo-200">Streak</p>
+              </div>
+            </div>
+
+            <Link
+              to="/roadmap"
+              className="relative mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-bold text-indigo-800 transition hover:bg-indigo-50"
+            >
+              Continue Quest
+              <ArrowRight size={17} />
+            </Link>
+          </div>
+
+          <div className="grid items-start gap-6 md:grid-cols-3 lg:col-span-2">
+            <div className="space-y-6">
+              {/* =================================================
                 CAREER CHALLENGE WHEEL
             ================================================= */}
 
-            <div className="relative overflow-hidden rounded-2xl border border-purple-200 bg-gradient-to-br from-purple-50 via-white to-indigo-50 p-6 shadow-md">
-              <div className="relative flex items-center justify-between">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-wide text-purple-600">
-                    Career Challenge
-                  </p>
+              <div className="relative overflow-hidden rounded-2xl border border-purple-200 bg-gradient-to-br from-purple-50 via-white to-indigo-50 p-6 shadow-md">
+                <div className="relative flex items-center justify-between">
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-wide text-purple-600">
+                      Career Challenge
+                    </p>
 
-                  <h2 className="mt-1 text-xl font-bold text-slate-900">
-                    Spin Your Career Quest 🎡
-                  </h2>
+                    <h2 className="mt-1 text-xl font-bold text-slate-900">
+                      Spin Your Career Quest 🎡
+                    </h2>
 
-                  <p className="mt-1 text-sm text-slate-500">
-                    Get a random challenge and earn XP.
-                  </p>
-                </div>
-
-                <div className="text-4xl">🎡</div>
-              </div>
-
-              {!wheelChallenge && !wheelSpinning && (
-                <button
-                  onClick={spinCareerWheel}
-                  className="mt-5 w-full rounded-xl bg-purple-600 px-4 py-3 font-bold text-white transition hover:bg-purple-700"
-                >
-                  🎡 Spin the Wheel
-                </button>
-              )}
-
-              {wheelSpinning && (
-                <div className="mt-5 rounded-xl bg-purple-100 p-6 text-center">
-                  <div className="inline-block text-5xl animate-spin">🎡</div>
-
-                  <p className="mt-4 font-bold text-purple-700">
-                    Choosing your challenge...
-                  </p>
-
-                  <p className="mt-1 text-xs text-purple-500">
-                    Your career mission is being selected!
-                  </p>
-                </div>
-              )}
-
-              {wheelChallenge && !wheelSpinning && (
-                <div className="mt-5 rounded-xl border border-purple-100 bg-white p-5 shadow-sm">
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <div className="text-4xl">{wheelChallenge.icon}</div>
-
-                      <h3 className="mt-3 text-lg font-bold text-slate-900">
-                        {wheelChallenge.title}
-                      </h3>
-                    </div>
-
-                    <span className="rounded-full bg-yellow-100 px-3 py-1 text-xs font-bold text-yellow-700">
-                      +20 XP
-                    </span>
+                    <p className="mt-1 text-sm text-slate-500">
+                      Get a random challenge and earn XP.
+                    </p>
                   </div>
 
-                  <p className="mt-2 text-sm leading-6 text-slate-600">
-                    {wheelChallenge.description}
-                  </p>
+                  <div className="text-4xl">🎡</div>
+                </div>
 
-                  {!wheelCompleted ? (
-                    <>
-                      <button
-                        onClick={completeWheelChallenge}
-                        className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white transition hover:bg-indigo-700"
-                      >
-                        <CheckCircle2 size={17} />
-                        Complete Challenge
-                      </button>
+                {!wheelChallenge && !wheelSpinning && (
+                  <button
+                    onClick={spinCareerWheel}
+                    className="mt-5 w-full rounded-xl bg-purple-600 px-4 py-3 font-bold text-white transition hover:bg-purple-700"
+                  >
+                    🎡 Spin the Wheel
+                  </button>
+                )}
 
-                      <button
-                        onClick={spinCareerWheel}
-                        className="mt-2 w-full rounded-xl border border-purple-200 px-4 py-2.5 text-sm font-semibold text-purple-700 transition hover:bg-purple-50"
-                      >
-                        🎡 Spin Again
-                      </button>
-                    </>
-                  ) : (
-                    <>
-                      <div className="mt-4 rounded-xl bg-green-100 px-4 py-3 text-center">
-                        <p className="font-bold text-green-700">
-                          🎉 Challenge Completed!
-                        </p>
+                {wheelSpinning && (
+                  <div className="mt-5 rounded-xl bg-purple-100 p-6 text-center">
+                    <div className="inline-block text-5xl animate-spin">🎡</div>
 
-                        <p className="mt-1 text-sm text-green-600">
-                          +20 XP earned
-                        </p>
+                    <p className="mt-4 font-bold text-purple-700">
+                      Choosing your challenge...
+                    </p>
+
+                    <p className="mt-1 text-xs text-purple-500">
+                      Your career mission is being selected!
+                    </p>
+                  </div>
+                )}
+
+                {wheelChallenge && !wheelSpinning && (
+                  <div className="mt-5 rounded-xl border border-purple-100 bg-white p-5 shadow-sm">
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <div className="text-4xl">{wheelChallenge.icon}</div>
+
+                        <h3 className="mt-3 text-lg font-bold text-slate-900">
+                          {wheelChallenge.title}
+                        </h3>
                       </div>
 
-                      <button
-                        onClick={spinCareerWheel}
-                        className="mt-3 w-full rounded-xl bg-purple-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-purple-700"
-                      >
-                        🎡 Spin Another Challenge
-                      </button>
-                    </>
-                  )}
-                </div>
-              )}
-            </div>
+                      <span className="rounded-full bg-yellow-100 px-3 py-1 text-xs font-bold text-yellow-700">
+                        +20 XP
+                      </span>
+                    </div>
 
+                    <p className="mt-2 text-sm leading-6 text-slate-600">
+                      {wheelChallenge.description}
+                    </p>
+
+                    {!wheelCompleted ? (
+                      <>
+                        <button
+                          onClick={completeWheelChallenge}
+                          className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white transition hover:bg-indigo-700"
+                        >
+                          <CheckCircle2 size={17} />
+                          Complete Challenge
+                        </button>
+
+                        <button
+                          onClick={spinCareerWheel}
+                          className="mt-2 w-full rounded-xl border border-purple-200 px-4 py-2.5 text-sm font-semibold text-purple-700 transition hover:bg-purple-50"
+                        >
+                          🎡 Spin Again
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        <div className="mt-4 rounded-xl bg-green-100 px-4 py-3 text-center">
+                          <p className="font-bold text-green-700">
+                            🎉 Challenge Completed!
+                          </p>
+
+                          <p className="mt-1 text-sm text-green-600">
+                            +20 XP earned
+                          </p>
+                        </div>
+
+                        <button
+                          onClick={spinCareerWheel}
+                          className="mt-3 w-full rounded-xl bg-purple-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-purple-700"
+                        >
+                          🎡 Spin Another Challenge
+                        </button>
+                      </>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              <TechScramble />
+              <SavedChats />
+            </div>
             {/* =================================================
                 DAILY DEVELOPER CHALLENGE
             ================================================= */}
@@ -1780,102 +1557,105 @@ function Dashboard() {
               )}
             </div>
 
-            {/* =================================================
+            <div className="space-y-6">
+              {/* =================================================
                 DAILY QUEST
             ================================================= */}
 
-            <div
-              className={`relative overflow-hidden rounded-2xl border p-5 shadow-md transition ${
-                !challengeCompleted
-                  ? "border-slate-200 bg-slate-100"
-                  : dailyQuestCompleted
-                    ? "border-green-200 bg-green-50"
-                    : "border-indigo-100 bg-gradient-to-br from-indigo-50 via-white to-purple-50"
-              }`}
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div
-                    className={`flex h-11 w-11 items-center justify-center rounded-xl ${
-                      dailyQuestCompleted
-                        ? "bg-green-100"
-                        : challengeCompleted
-                          ? "bg-indigo-100"
-                          : "bg-slate-200"
-                    }`}
-                  >
-                    {dailyQuestCompleted ? (
-                      <CheckCircle2 className="text-green-600" size={23} />
-                    ) : challengeCompleted ? (
-                      <Zap className="text-indigo-600" size={23} />
-                    ) : (
-                      <Shield className="text-slate-400" size={23} />
-                    )}
-                  </div>
-
-                  <div>
-                    <p
-                      className={`text-xs font-bold uppercase tracking-wide ${
-                        challengeCompleted
-                          ? "text-indigo-600"
-                          : "text-slate-400"
+              <div
+                className={`relative overflow-hidden rounded-2xl border p-5 shadow-md transition ${
+                  !challengeCompleted
+                    ? "border-slate-200 bg-slate-100"
+                    : dailyQuestCompleted
+                      ? "border-green-200 bg-green-50"
+                      : "border-indigo-100 bg-gradient-to-br from-indigo-50 via-white to-purple-50"
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <div
+                      className={`flex h-11 w-11 items-center justify-center rounded-xl ${
+                        dailyQuestCompleted
+                          ? "bg-green-100"
+                          : challengeCompleted
+                            ? "bg-indigo-100"
+                            : "bg-slate-200"
                       }`}
                     >
-                      Daily Quest
-                    </p>
+                      {dailyQuestCompleted ? (
+                        <CheckCircle2 className="text-green-600" size={23} />
+                      ) : challengeCompleted ? (
+                        <Zap className="text-indigo-600" size={23} />
+                      ) : (
+                        <Shield className="text-slate-400" size={23} />
+                      )}
+                    </div>
 
-                    <p className="font-bold text-slate-800">
-                      {dailyQuestCompleted
-                        ? "Quest Completed! 🎉"
-                        : !challengeCompleted
-                          ? "Quest Locked 🔒"
-                          : "Complete Today's Quest"}
-                    </p>
+                    <div>
+                      <p
+                        className={`text-xs font-bold uppercase tracking-wide ${
+                          challengeCompleted
+                            ? "text-indigo-600"
+                            : "text-slate-400"
+                        }`}
+                      >
+                        Daily Quest
+                      </p>
+
+                      <p className="font-bold text-slate-800">
+                        {dailyQuestCompleted
+                          ? "Quest Completed! 🎉"
+                          : !challengeCompleted
+                            ? "Quest Locked 🔒"
+                            : "Complete Today's Quest"}
+                      </p>
+                    </div>
                   </div>
+
+                  <span
+                    className={`rounded-full px-2.5 py-1 text-xs font-bold ${
+                      challengeCompleted
+                        ? "bg-yellow-100 text-yellow-700"
+                        : "bg-slate-200 text-slate-400"
+                    }`}
+                  >
+                    +20 XP
+                  </span>
                 </div>
 
-                <span
-                  className={`rounded-full px-2.5 py-1 text-xs font-bold ${
-                    challengeCompleted
-                      ? "bg-yellow-100 text-yellow-700"
-                      : "bg-slate-200 text-slate-400"
-                  }`}
-                >
-                  +20 XP
-                </span>
+                <p className="mt-3 text-sm text-slate-600">
+                  {dailyQuestCompleted
+                    ? "Amazing work! You completed both of today's quests. 🚀"
+                    : !challengeCompleted
+                      ? "Complete today's Daily Developer Challenge above to unlock this quest."
+                      : "You've completed the developer challenge! Now take one small step toward your career goal."}
+                </p>
+
+                {!challengeCompleted && !dailyQuestCompleted && (
+                  <div className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-slate-200 px-4 py-3 text-sm font-bold text-slate-500">
+                    <Shield size={17} />
+                    Complete Developer Challenge First
+                  </div>
+                )}
+
+                {challengeCompleted && !dailyQuestCompleted && (
+                  <button
+                    onClick={completeDailyQuest}
+                    className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-indigo-700"
+                  >
+                    <CheckCircle2 size={17} />
+                    Complete Quest +20 XP
+                  </button>
+                )}
+
+                {dailyQuestCompleted && (
+                  <div className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-green-100 px-4 py-3 text-sm font-bold text-green-700">
+                    <CheckCircle2 size={17} />
+                    Completed Today
+                  </div>
+                )}
               </div>
-
-              <p className="mt-3 text-sm text-slate-600">
-                {dailyQuestCompleted
-                  ? "Amazing work! You completed both of today's quests. 🚀"
-                  : !challengeCompleted
-                    ? "Complete today's Daily Developer Challenge above to unlock this quest."
-                    : "You've completed the developer challenge! Now take one small step toward your career goal."}
-              </p>
-
-              {!challengeCompleted && !dailyQuestCompleted && (
-                <div className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-slate-200 px-4 py-3 text-sm font-bold text-slate-500">
-                  <Shield size={17} />
-                  Complete Developer Challenge First
-                </div>
-              )}
-
-              {challengeCompleted && !dailyQuestCompleted && (
-                <button
-                  onClick={completeDailyQuest}
-                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-indigo-700"
-                >
-                  <CheckCircle2 size={17} />
-                  Complete Quest +20 XP
-                </button>
-              )}
-
-              {dailyQuestCompleted && (
-                <div className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-green-100 px-4 py-3 text-sm font-bold text-green-700">
-                  <CheckCircle2 size={17} />
-                  Completed Today
-                </div>
-              )}
+              <SkillSudoku />
             </div>
           </div>
         </section>
@@ -1916,7 +1696,7 @@ function Dashboard() {
             </Link>
           </div>
         </section>
-
+        <Certificates name={displayName} />
         {/* =================================================
             RECENT ACHIEVEMENT
         ================================================= */}

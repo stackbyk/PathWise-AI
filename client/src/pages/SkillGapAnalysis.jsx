@@ -250,7 +250,7 @@ function SkillGapAnalysis() {
         <div className="max-w-6xl mx-auto px-4 py-8">
           <Link
             to="/dashboard"
-            className="inline-flex items-center gap-2 text-primary-600 font-semibold mb-8"
+            className="back-btn"
           >
             <ArrowLeft size={18} />
             Dashboard
@@ -297,7 +297,7 @@ function SkillGapAnalysis() {
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <Link
               to="/dashboard"
-              className="inline-flex items-center gap-2 text-slate-600 hover:text-indigo-600 font-semibold"
+              className="back-btn"
             >
               <ArrowLeft size={18} />
               Dashboard

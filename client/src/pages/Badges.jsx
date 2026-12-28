@@ -258,7 +258,7 @@ const Badges = () => {
         <div className="mb-10">
           <Link
             to="/arena"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-indigo-600 transition mb-6"
+            className="back-btn"
           >
             <ArrowLeft size={17} />
             Back to Arena

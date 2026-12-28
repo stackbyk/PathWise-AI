@@ -843,7 +843,7 @@ function SkillAssessment() {
 
     return (
       <div className="min-h-screen bg-slate-50 px-4 py-10">
-        <div className="mx-auto max-w-4xl">
+        <div className="mx-auto max-w-6xl">
           {/* Header */}
 
           <div className="mb-8 text-center">
@@ -1004,7 +1004,7 @@ function SkillAssessment() {
 
   return (
     <div className="min-h-screen bg-slate-50 px-4 py-8">
-      <div className="mx-auto max-w-4xl">
+      <div className="mx-auto max-w-6xl">
         {/* =================================================
             TOP HEADER
         ================================================= */}
@@ -1013,7 +1013,7 @@ function SkillAssessment() {
           <button
             type="button"
             onClick={handleBack}
-            className="mb-5 flex items-center gap-2 text-sm font-semibold text-slate-500 transition hover:text-slate-900"
+            className="back-btn"
           >
             <ArrowLeft size={17} />
             Back

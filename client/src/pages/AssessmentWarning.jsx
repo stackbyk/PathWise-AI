@@ -252,7 +252,7 @@ function AssessmentWarning() {
 
           <button
             onClick={() => navigate("/dashboard")}
-            className="mt-3 w-full rounded-xl px-6 py-3 font-semibold text-slate-500 hover:bg-slate-50"
+            className="back-btn mt-3 w-full rounded-xl px-6 py-3 font-semibold text-slate-500 hover:bg-slate-50"
           >
             Back to Dashboard
           </button>

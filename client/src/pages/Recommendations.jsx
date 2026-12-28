@@ -160,7 +160,7 @@ function Recommendations() {
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <button
           onClick={() => navigate("/dashboard")}
-          className="mb-8 flex items-center gap-2 font-semibold text-slate-600 hover:text-primary-600"
+          className="back-btn"
         >
           <ArrowLeft size={18} />
           Back to Dashboard

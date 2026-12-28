@@ -479,7 +479,7 @@ export default function ResumeAnalyzer() {
         <div className="mb-8">
           <button
             onClick={() => navigate(-1)}
-            className="mb-6 inline-flex items-center gap-2 text-sm text-gray-400 transition hover:text-white"
+            className="back-btn"
           >
             <ArrowLeft className="h-4 w-4" />
             Back

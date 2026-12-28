@@ -293,7 +293,7 @@ function Results() {
 
       <Link
         to="/skill-assessment"
-        className="inline-flex items-center gap-2 text-slate-600 hover:text-primary-600 mb-8"
+        className="back-btn"
       >
         <ArrowLeft size={18} />
         Back to Assessment
