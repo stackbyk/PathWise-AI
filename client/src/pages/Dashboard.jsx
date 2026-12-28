@@ -6,6 +6,7 @@ import Navbar from "../components/Navbar";
 import WisdomCards from "../components/WisdomCards";
 import Certificates from "../components/Certificates";
 import Chatbot, { SavedChats } from "../components/Chatbot";
+import CareerQuiz from "../components/CareerQuiz";
 
 import {
   Target,
@@ -238,7 +239,7 @@ function Dashboard() {
 
     return cleaned;
   }, []);
-
+  <div className="space-y-6"></div>;
   /* =====================================================
      LOAD DAILY DEVELOPER CHALLENGE
   ===================================================== */
@@ -1555,8 +1556,9 @@ function Dashboard() {
                   )}
                 </div>
               )}
-            </div>
 
+              <CareerQuiz />
+            </div>
             <div className="space-y-6">
               {/* =================================================
                 DAILY QUEST
