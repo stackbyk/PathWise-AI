@@ -1,4 +1,3 @@
-// src/pages/Login.jsx
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
@@ -7,21 +6,16 @@ import "./login.css";
 function Login() {
   const navigate = useNavigate();
 
-  const { login, loginWithGoogle } = useAuth();
+  // Email and password authentication only
+  const { login } = useAuth();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
   const [showPassword, setShowPassword] = useState(false);
-
   const [error, setError] = useState("");
-
   const [loading, setLoading] = useState(false);
 
-  // =======================================================
   // EMAIL / PASSWORD LOGIN
-  // =======================================================
-
   const handleLogin = async (event) => {
     event.preventDefault();
 
@@ -49,127 +43,33 @@ function Login() {
       }
     } catch (error) {
       console.error("Login page error:", error);
-
       setError("Login failed. Please try again.");
     } finally {
       setLoading(false);
     }
   };
 
-  // =======================================================
-  // GOOGLE LOGIN
-  // =======================================================
-
-  const handleGoogleLogin = async () => {
-    setError("");
-    setLoading(true);
-
-    try {
-      const result = await loginWithGoogle();
-
-      if (result.success) {
-        navigate("/dashboard");
-      } else {
-        setError(result.message || "Google sign-in failed. Please try again.");
-
-        console.error("Google login error code:", result.error);
-      }
-    } catch (error) {
-      console.error("Google login page error:", error);
-
-      setError("Google sign-in failed. Please try again.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // =======================================================
   // GO TO REGISTER
-  // =======================================================
-
   const handleRegister = () => {
     navigate("/register");
   };
 
   return (
     <div className="login-page">
-      {/* =================================================
-          BRAND
-      ================================================= */}
-
+      {/* BRAND */}
       <div className="login-brand">PathWise AI</div>
 
-      {/* =================================================
-          HEADER
-      ================================================= */}
-
+      {/* HEADER */}
       <div className="login-header">
         <h1>Welcome Back</h1>
-
         <p>Continue your journey toward your dream career.</p>
       </div>
 
-      {/* =================================================
-          LOGIN CARD
-      ================================================= */}
-
+      {/* LOGIN CARD */}
       <div className="login-card">
-        {/* =================================================
-            GOOGLE BUTTON
-        ================================================= */}
-
-        <button
-          type="button"
-          className="google-login-button"
-          onClick={handleGoogleLogin}
-          disabled={loading}
-        >
-          <span className="google-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                fill="#4285F4"
-                d="M21.35 12.27c0-.79-.07-1.54-.23-2.27H12v4.3h5.24a4.48 4.48 0 0 1-1.94 2.94v2.45h3.14c1.84-1.69 2.91-4.18 2.91-7.42z"
-              />
-
-              <path
-                fill="#34A853"
-                d="M12 21.75c2.63 0 4.84-.87 6.45-2.36l-3.14-2.45c-.87.58-1.98.93-3.31.93-2.54 0-4.69-1.72-5.46-4.03H3.3v2.52A9.75 9.75 0 0 0 12 21.75z"
-              />
-
-              <path
-                fill="#FBBC05"
-                d="M6.54 13.84A5.86 5.86 0 0 1 6.23 12c0-.64.11-1.26.31-1.84V7.64H3.3A9.75 9.75 0 0 0 2.25 12c0 1.57.38 3.05 1.05 4.36l3.24-2.52z"
-              />
-
-              <path
-                fill="#EA4335"
-                d="M12 6.13c1.43 0 2.72.49 3.73 1.45l2.8-2.8C16.83 3.21 14.63 2.25 12 2.25a9.75 9.75 0 0 0-8.7 5.39l3.24 2.52C7.31 7.85 9.46 6.13 12 6.13z"
-              />
-            </svg>
-          </span>
-
-          <span>{loading ? "Signing in..." : "Continue with Google"}</span>
-        </button>
-
-        {/* =================================================
-            DIVIDER
-        ================================================= */}
-
-        <div className="login-divider">
-          <span></span>
-
-          <div>OR</div>
-
-          <span></span>
-        </div>
-
-        {/* =================================================
-            LOGIN FORM
-        ================================================= */}
-
+        {/* LOGIN FORM */}
         <form className="login-form" onSubmit={handleLogin}>
           {/* EMAIL */}
-
           <div className="form-group">
             <label htmlFor="email">Email Address</label>
 
@@ -186,7 +86,6 @@ function Login() {
                     stroke="currentColor"
                     strokeWidth="1.8"
                   />
-
                   <path
                     d="M4 7l8 6 8-6"
                     fill="none"
@@ -209,7 +108,6 @@ function Login() {
           </div>
 
           {/* PASSWORD */}
-
           <div className="form-group">
             <label htmlFor="password">Password</label>
 
@@ -226,7 +124,6 @@ function Login() {
                     stroke="currentColor"
                     strokeWidth="1.8"
                   />
-
                   <path
                     d="M8 10V7a4 4 0 0 1 8 0v3"
                     fill="none"
@@ -261,21 +158,18 @@ function Login() {
                       stroke="currentColor"
                       strokeWidth="1.8"
                     />
-
                     <path
                       d="M10.58 10.58A2 2 0 0 0 13.4 13.4"
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="1.8"
                     />
-
                     <path
                       d="M9.88 5.1A10.8 10.8 0 0 1 12 4.9c5.2 0 8.5 5.1 8.5 5.1a15.8 15.8 0 0 1-3.18 3.6"
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="1.8"
                     />
-
                     <path
                       d="M6.42 6.42C3.9 8.1 2.5 10 2.5 10s3.3 5.1 9.5 5.1c1.02 0 1.96-.15 2.82-.4"
                       fill="none"
@@ -291,7 +185,6 @@ function Login() {
                       stroke="currentColor"
                       strokeWidth="1.8"
                     />
-
                     <circle
                       cx="12"
                       cy="12"
@@ -306,27 +199,17 @@ function Login() {
             </div>
           </div>
 
-          {/* =================================================
-              ERROR
-          ================================================= */}
-
+          {/* ERROR */}
           {error && <div className="login-error">{error}</div>}
 
-          {/* =================================================
-              LOGIN BUTTON
-          ================================================= */}
-
+          {/* LOGIN BUTTON */}
           <button type="submit" className="login-button" disabled={loading}>
             <span>{loading ? "Logging in..." : "Login"}</span>
-
             {!loading && <span className="login-arrow">→</span>}
           </button>
         </form>
 
-        {/* =================================================
-            REGISTER
-        ================================================= */}
-
+        {/* REGISTER */}
         <div className="register-link">
           <span>Don't have an account?</span>
 
