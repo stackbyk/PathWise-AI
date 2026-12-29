@@ -2,268 +2,177 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
+const AVATARS = [
+  "👧",
+  "👦",
+  "👩‍💻",
+  "👨‍💻",
+  "🐱",
+  "🐶",
+  "🐼",
+  "🦊",
+  "🐸",
+  "🦉",
+  "🦄",
+  "🍎",
+  "🍓",
+  "🥑",
+  "🚀",
+  "🤖",
+];
+
+const BUCKETS = {
+  "Full Stack": { icon: "💻", color: "from-indigo-500 to-blue-600" },
+  Backend: { icon: "🗄️", color: "from-slate-600 to-slate-800" },
+  "AI / ML": { icon: "🤖", color: "from-fuchsia-500 to-purple-700" },
+  "Data Science": { icon: "📊", color: "from-teal-500 to-emerald-700" },
+  Cloud: { icon: "☁️", color: "from-sky-400 to-blue-600" },
+  DevOps: { icon: "⚙️", color: "from-orange-500 to-red-600" },
+  Cybersecurity: { icon: "🔐", color: "from-rose-500 to-pink-700" },
+  Mobile: { icon: "📱", color: "from-lime-500 to-green-700" },
+  "UI/UX": { icon: "🎨", color: "from-amber-400 to-orange-600" },
+  Other: { icon: "🧺", color: "from-gray-500 to-gray-700" },
+};
+
+const CATALOG = {
+  "Full Stack":
+    "HTML,CSS,HTML & CSS,JavaScript,TypeScript,React,Next.js,Angular,Vue,Tailwind CSS,Bootstrap,Git,GitHub,Git & GitHub,Responsive Design",
+  Backend:
+    "Node.js,Express.js,Java,Spring Boot,PHP,C#,Go,REST APIs,GraphQL,SQL,MySQL,PostgreSQL,MongoDB,Databases,Firebase,Authentication,Authentication & Security",
+  "AI / ML":
+    "Python,Machine Learning,Deep Learning,TensorFlow,PyTorch,NLP,Computer Vision,Scikit-learn,Generative AI,Model Evaluation,Mathematics for Machine Learning",
+  "Data Science":
+    "Data Analysis,Data Handling,Data Visualization,Statistics,Statistics & Probability,Pandas,NumPy,Power BI,Tableau,Excel,R",
+  Cloud:
+    "AWS,Azure,Google Cloud,Cloud Platforms,Cloud Computing,Networking,Serverless",
+  DevOps:
+    "Linux,Docker,Kubernetes,Jenkins,Terraform,Ansible,CI/CD,CI/CD & DevOps",
+  Cybersecurity:
+    "Cybersecurity Fundamentals,Security Fundamentals,Cryptography,Ethical Hacking,Penetration Testing,Web Security,Application Security,Security Tools,Threat Detection,Incident Response,OWASP,SIEM",
+  Mobile: "Android,Kotlin,Swift,Flutter,Dart,React Native,iOS",
+  "UI/UX":
+    "Figma,Wireframing,Prototyping,User Research,UI Design,UX Design,Accessibility",
+};
+const ALL_SKILLS = Object.values(CATALOG).join(",").split(",");
+const domainOf = (skill) =>
+  Object.keys(CATALOG).find((domain) =>
+    CATALOG[domain].toLowerCase().split(",").includes(skill.toLowerCase()),
+  ) || "Other";
+
+const read = (key, fallback) => {
+  try {
+    return JSON.parse(localStorage.getItem(key)) || fallback;
+  } catch {
+    return fallback;
+  }
+};
+
+const inputStyle =
+  "min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500";
+const card = "rounded-2xl border border-slate-200 bg-white p-5 shadow-sm";
+
 function Profile() {
   const navigate = useNavigate();
   const { user, logout } = useAuth();
 
   const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-
+  const [avatar, setAvatar] = useState("👧");
   const [skills, setSkills] = useState([]);
   const [courses, setCourses] = useState([]);
-
   const [newSkill, setNewSkill] = useState("");
   const [newCourse, setNewCourse] = useState("");
-
-  const [saving, setSaving] = useState(false);
-
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
-  // =====================================================
-  // LOAD PROFILE
-  // =====================================================
-
   useEffect(() => {
-    if (!user) {
-      return;
-    }
+    if (!user) return;
+    setName(localStorage.getItem("pathwiseProfileName") || user.name || "");
+    setAvatar(localStorage.getItem("pathwiseAvatar") || "👧");
 
-    setName(user.name || "");
-    setEmail(user.email || "");
+    const saved = read("pathwiseProfileSkills", []);
+    const names = Array.isArray(saved)
+      ? saved
+          .map((s) => (typeof s === "string" ? s : s?.name || s?.skill))
+          .filter(Boolean)
+      : Object.keys(saved);
+    setSkills(names);
 
-    // Load locally saved profile information
-    const savedName = localStorage.getItem("pathwiseProfileName");
-
-    const savedSkills = localStorage.getItem("pathwiseProfileSkills");
-
-    const savedCourses = localStorage.getItem("pathwiseProfileCourses");
-
-    if (savedName) {
-      setName(savedName);
-    }
-
-    if (savedSkills) {
-      try {
-        const parsedSkills = JSON.parse(savedSkills);
-
-        if (Array.isArray(parsedSkills)) {
-          setSkills(parsedSkills);
-        }
-      } catch (err) {
-        console.error("Failed to load saved skills:", err);
-      }
-    }
-
-    if (savedCourses) {
-      try {
-        const parsedCourses = JSON.parse(savedCourses);
-
-        if (Array.isArray(parsedCourses)) {
-          setCourses(parsedCourses);
-        }
-      } catch (err) {
-        console.error("Failed to load saved courses:", err);
-      }
-    }
+    const savedCourses = read("pathwiseProfileCourses", []);
+    setCourses(Array.isArray(savedCourses) ? savedCourses : []);
   }, [user]);
 
-  // =====================================================
-  // ADD SKILL
-  // =====================================================
+  const exists = (list, value) =>
+    list.some((item) => item.toLowerCase() === value.toLowerCase());
 
-  const handleAddSkill = () => {
-    const skill = newSkill.trim();
+  const query = newSkill.trim().toLowerCase();
+  const suggestions = query
+    ? ALL_SKILLS.filter(
+        (item) => item.toLowerCase().startsWith(query) && !exists(skills, item),
+      ).slice(0, 6)
+    : [];
 
-    if (!skill) {
-      return;
-    }
-
-    const alreadyExists = skills.some(
-      (item) => item.toLowerCase() === skill.toLowerCase(),
-    );
-
-    if (alreadyExists) {
-      setNewSkill("");
-      return;
-    }
-
-    setSkills((prev) => [...prev, skill]);
-
+  const saveSkill = (skill) => {
+    if (!exists(skills, skill)) setSkills([...skills, skill]);
     setNewSkill("");
     setMessage("");
-    setError("");
   };
 
-  // =====================================================
-  // REMOVE SKILL
-  // =====================================================
-
-  const handleRemoveSkill = (skillToRemove) => {
-    setSkills((prev) => prev.filter((skill) => skill !== skillToRemove));
-
-    setMessage("");
-    setError("");
+  const addSkill = (event) => {
+    event.preventDefault();
+    if (!query) return;
+    // exact name first, then the top suggestion, otherwise keep what was typed
+    const exact = ALL_SKILLS.find((item) => item.toLowerCase() === query);
+    const guess = query.length > 1 ? suggestions[0] : null;
+    saveSkill(exact || guess || newSkill.trim());
   };
 
-  // =====================================================
-  // ADD COURSE
-  // =====================================================
-
-  const handleAddCourse = () => {
+  const addCourse = (event) => {
+    event.preventDefault();
     const course = newCourse.trim();
-
-    if (!course) {
-      return;
-    }
-
-    const alreadyExists = courses.some(
-      (item) => item.toLowerCase() === course.toLowerCase(),
-    );
-
-    if (alreadyExists) {
-      setNewCourse("");
-      return;
-    }
-
-    setCourses((prev) => [...prev, course]);
-
+    if (!course) return;
+    if (!exists(courses, course)) setCourses([...courses, course]);
     setNewCourse("");
     setMessage("");
+  };
+
+  const save = () => {
     setError("");
-  };
-
-  // =====================================================
-  // REMOVE COURSE
-  // =====================================================
-
-  const handleRemoveCourse = (courseToRemove) => {
-    setCourses((prev) => prev.filter((course) => course !== courseToRemove));
-
-    setMessage("");
-    setError("");
-  };
-
-  // =====================================================
-  // ENTER KEY
-  // =====================================================
-
-  const handleSkillKeyDown = (event) => {
-    if (event.key === "Enter") {
-      event.preventDefault();
-      handleAddSkill();
-    }
-  };
-
-  const handleCourseKeyDown = (event) => {
-    if (event.key === "Enter") {
-      event.preventDefault();
-      handleAddCourse();
-    }
-  };
-
-  // =====================================================
-  // SAVE PROFILE
-  // =====================================================
-
-  const handleSaveProfile = async () => {
-    setMessage("");
-    setError("");
-
-    const trimmedName = name.trim();
-
-    if (!trimmedName) {
+    const trimmed = name.trim();
+    if (!trimmed) {
       setError("Please enter your name.");
       return;
     }
 
     try {
-      setSaving(true);
-
-      // =================================================
-      // SAVE NAME LOCALLY
-      // =================================================
-
-      localStorage.setItem("pathwiseProfileName", trimmedName);
-
-      // =================================================
-      // SAVE SKILLS LOCALLY
-      // =================================================
-
+      localStorage.setItem("pathwiseProfileName", trimmed);
+      localStorage.setItem("pathwiseAvatar", avatar);
       localStorage.setItem("pathwiseProfileSkills", JSON.stringify(skills));
-
-      // =================================================
-      // SAVE COURSES LOCALLY
-      // =================================================
-
       localStorage.setItem("pathwiseProfileCourses", JSON.stringify(courses));
-
-      // =================================================
-      // UPDATE SAVED USER
-      // =================================================
-
-      const savedUser = JSON.parse(localStorage.getItem("pathwiseUser")) || {};
-
-      const updatedUser = {
-        ...savedUser,
-        ...user,
-        name: trimmedName,
-        email: email || user.email,
-        skills,
-        courses,
-      };
-
-      localStorage.setItem("pathwiseUser", JSON.stringify(updatedUser));
-
-      // =================================================
-      // NOTIFY OTHER PAGES
-      // =================================================
-
-      window.dispatchEvent(
-        new CustomEvent("pathwiseProfileUpdated", {
-          detail: {
-            name: trimmedName,
-            skills,
-            courses,
-          },
+      localStorage.setItem(
+        "pathwiseUser",
+        JSON.stringify({
+          ...read("pathwiseUser", {}),
+          ...user,
+          name: trimmed,
+          skills,
+          courses,
         }),
       );
-
-      // =================================================
-      // SUCCESS
-      // =================================================
-
-      setMessage("Profile updated successfully!");
-
-      // =================================================
-      // GO TO DASHBOARD
-      // =================================================
-
-      setTimeout(() => {
-        navigate("/dashboard");
-      }, 700);
+      window.dispatchEvent(
+        new CustomEvent("pathwiseProfileUpdated", {
+          detail: { name: trimmed, skills, courses },
+        }),
+      );
+      setMessage("Profile saved! 🎉");
+      setTimeout(() => navigate("/dashboard"), 700);
     } catch (err) {
       console.error("PROFILE SAVE ERROR:", err);
-
       setError("Unable to save profile. Please try again.");
-    } finally {
-      setSaving(false);
     }
   };
 
-  // =====================================================
-  // CANCEL
-  // =====================================================
-
-  const handleCancel = () => {
-    navigate("/dashboard");
-  };
-
-  // =====================================================
-  // LOGOUT
-  // =====================================================
-
   const handleLogout = async () => {
+    if (!window.confirm("Do you really want to logout?")) return;
     try {
       await logout();
       navigate("/login");
@@ -272,262 +181,270 @@ function Profile() {
     }
   };
 
-  // =====================================================
-  // NOT LOGGED IN
-  // =====================================================
-
   if (!user) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-        <div className="bg-white rounded-2xl shadow-md p-8 text-center">
-          <p className="text-slate-600">Please log in to view your profile.</p>
-
-          <button
-            onClick={() => navigate("/login")}
-            className="mt-4 px-5 py-2.5 bg-indigo-600 text-white rounded-xl font-semibold hover:bg-indigo-700 transition"
-          >
-            Go to Login
-          </button>
-        </div>
+      <div className="flex min-h-screen items-center justify-center bg-slate-50">
+        <button
+          onClick={() => navigate("/login")}
+          className="rounded-xl bg-indigo-600 px-5 py-3 font-bold text-white"
+        >
+          Log in to view your profile
+        </button>
       </div>
     );
   }
 
-  // =====================================================
-  // AVATAR
-  // =====================================================
-
-  const avatarLetter = name.trim().charAt(0).toUpperCase() || "U";
-
-  // =====================================================
-  // PAGE
-  // =====================================================
+  const done = [name.trim(), skills.length, courses.length].filter(
+    Boolean,
+  ).length;
+  const percent = Math.round((done / 3) * 100);
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <div className="max-w-5xl mx-auto px-6 py-8">
-        {/* HEADER */}
-
-        <div className="flex items-center justify-between mb-8">
-          <div>
-            <h1 className="text-3xl font-bold text-slate-900">My Profile</h1>
-
-            <p className="text-slate-500 mt-1">
-              Manage your PathWise AI profile.
-            </p>
-          </div>
-
+      <div className="mx-auto max-w-4xl space-y-3 px-4 py-4">
+        <div className="flex justify-between">
           <button
-            onClick={handleLogout}
-            disabled={saving}
-            className="px-4 py-2 rounded-xl border border-red-200 text-red-600 font-semibold hover:bg-red-50 transition disabled:opacity-50"
+            onClick={() => navigate("/dashboard")}
+            className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white"
           >
-            Logout
+            ← Dashboard
+          </button>
+          <button
+            type="button"
+            onClick={save}
+            className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white"
+          >
+            Save Profile
           </button>
         </div>
 
-        {/* PROFILE CARD */}
+        {error && (
+          <p className="rounded-xl bg-red-100 p-3 font-bold text-red-700">
+            {error}
+          </p>
+        )}
 
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
-          {/* PROFILE HEADER */}
-
-          <div className="flex items-center gap-5 mb-8">
-            <div className="w-20 h-20 rounded-full bg-indigo-600 text-white flex items-center justify-center text-3xl font-bold shadow-sm">
-              {avatarLetter}
+        {/* HERO + AVATAR */}
+        <div className="rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 p-4 text-white shadow-lg">
+          <div className="flex items-center gap-4">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white text-4xl shadow">
+              {avatar}
             </div>
-
-            <div>
-              <h2 className="text-2xl font-bold text-slate-900">
-                {name || "Your Name"}
-              </h2>
-
-              <p className="text-slate-500">PathWise AI Student</p>
+            <div className="min-w-0 flex-1">
+              <h1 className="text-2xl font-extrabold">
+                Hi, {name || "friend"}! 👋
+              </h1>
+              <p className="break-all text-xs text-indigo-100">{user.email}</p>
+              <div className="mt-2 h-2 max-w-xs overflow-hidden rounded-full bg-white/25">
+                <div
+                  className="h-full rounded-full bg-yellow-300 transition-all"
+                  style={{ width: percent + "%" }}
+                />
+              </div>
+              <p className="mt-1 text-xs font-bold">
+                Profile {percent}% complete
+              </p>
             </div>
           </div>
 
-          {/* FULL NAME */}
+          <p className="mb-2 mt-3 text-sm font-bold">Choose your avatar</p>
+          <div className="flex flex-wrap gap-2">
+            {AVATARS.map((item) => (
+              <button
+                key={item}
+                type="button"
+                onClick={() => setAvatar(item)}
+                className={
+                  "h-10 w-10 rounded-xl text-2xl transition hover:scale-110 " +
+                  (avatar === item
+                    ? "bg-white ring-4 ring-yellow-300"
+                    : "bg-white/20")
+                }
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+        </div>
 
-          <div className="mb-6">
-            <label className="block text-sm font-semibold text-slate-700 mb-2">
-              Full Name
-            </label>
-
+        {/* NAME */}
+        <div className={card}>
+          <label className="block text-sm font-bold text-slate-700">
+            Your name
+          </label>
+          <div className="mt-2 flex">
             <input
-              type="text"
               value={name}
-              onChange={(event) => {
-                setName(event.target.value);
-                setMessage("");
-                setError("");
-              }}
-              placeholder="Enter your name"
-              disabled={saving}
-              className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              onChange={(e) => setName(e.target.value)}
+              className={inputStyle}
             />
           </div>
+        </div>
 
-          {/* EMAIL */}
+        {/* SKILLS */}
+        <div className={card}>
+          <h2 className="font-bold text-slate-900">Your skill containers</h2>
+          <p className="text-sm text-slate-500">
+            Type a skill. It goes into the right container by itself.
+          </p>
 
-          <div className="mb-6">
-            <label className="block text-sm font-semibold text-slate-700 mb-2">
-              Email Address
-            </label>
+          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-5">
+            {Object.entries(BUCKETS).map(([title, info]) => (
+              <div
+                key={title}
+                className={
+                  "rounded-2xl bg-gradient-to-br p-3 text-center text-white " +
+                  info.color
+                }
+              >
+                <span className="block text-3xl">{info.icon}</span>
+                <span className="block text-xs font-bold">{title}</span>
+                <span className="block text-xs opacity-80">
+                  {skills.filter((s) => domainOf(s) === title).length} skills
+                </span>
+              </div>
+            ))}
+          </div>
 
+          <form onSubmit={addSkill} className="mt-4 flex gap-3">
             <input
-              type="email"
-              value={email}
-              disabled
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-100 text-slate-500"
+              value={newSkill}
+              onChange={(e) => setNewSkill(e.target.value)}
+              placeholder="Start typing, e.g. py"
+              className={inputStyle}
             />
+            <button className="rounded-xl bg-indigo-600 px-5 font-bold text-white">
+              Add
+            </button>
+          </form>
 
-            <p className="text-xs text-slate-400 mt-2">
-              Email cannot be changed from your profile.
-            </p>
-          </div>
-
-          {/* SKILLS */}
-
-          <div className="mb-8">
-            <label className="block text-sm font-semibold text-slate-700 mb-2">
-              Your Skills
-            </label>
-
-            <div className="flex gap-3">
-              <input
-                type="text"
-                value={newSkill}
-                onChange={(event) => setNewSkill(event.target.value)}
-                onKeyDown={handleSkillKeyDown}
-                placeholder="e.g. Java, React, MongoDB"
-                disabled={saving}
-                className="flex-1 px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              />
-
-              <button
-                type="button"
-                onClick={handleAddSkill}
-                disabled={saving}
-                className="px-5 py-3 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition disabled:opacity-50"
-              >
-                Add
-              </button>
-            </div>
-
-            {skills.length > 0 && (
-              <div className="flex flex-wrap gap-2 mt-4">
-                {skills.map((skill) => (
-                  <div
-                    key={skill}
-                    className="flex items-center gap-2 px-3 py-2 bg-indigo-50 text-indigo-700 rounded-lg"
-                  >
-                    <span className="font-medium">{skill}</span>
-
-                    <button
-                      type="button"
-                      onClick={() => handleRemoveSkill(skill)}
-                      disabled={saving}
-                      className="text-indigo-500 hover:text-red-500 font-bold"
-                    >
-                      ×
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* COURSES / CERTIFICATIONS */}
-
-          <div className="mb-8">
-            <label className="block text-sm font-semibold text-slate-700 mb-2">
-              Courses / Certifications
-            </label>
-
-            <div className="flex gap-3">
-              <input
-                type="text"
-                value={newCourse}
-                onChange={(event) => setNewCourse(event.target.value)}
-                onKeyDown={handleCourseKeyDown}
-                placeholder="e.g. React, Java DSA, AWS"
-                disabled={saving}
-                className="flex-1 px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              />
-
-              <button
-                type="button"
-                onClick={handleAddCourse}
-                disabled={saving}
-                className="px-5 py-3 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition disabled:opacity-50"
-              >
-                Add
-              </button>
-            </div>
-
-            {courses.length > 0 && (
-              <div className="flex flex-wrap gap-2 mt-4">
-                {courses.map((course) => (
-                  <div
-                    key={course}
-                    className="flex items-center gap-2 px-3 py-2 bg-purple-50 text-purple-700 rounded-lg"
-                  >
-                    <span className="font-medium">{course}</span>
-
-                    <button
-                      type="button"
-                      onClick={() => handleRemoveCourse(course)}
-                      disabled={saving}
-                      className="text-purple-500 hover:text-red-500 font-bold"
-                    >
-                      ×
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            <p className="text-xs text-slate-400 mt-2">
-              Saved locally for now. We'll connect this to MongoDB later.
-            </p>
-          </div>
-
-          {/* SUCCESS */}
-
-          {message && (
-            <div className="mb-5 p-3 rounded-xl bg-green-50 border border-green-200 text-green-700 font-medium">
-              {message}
+          {suggestions.length > 0 && (
+            <div className="mt-2 flex flex-wrap gap-2">
+              {suggestions.map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  onClick={() => saveSkill(item)}
+                  className="rounded-full border border-indigo-300 bg-indigo-50 px-3 py-1.5 text-sm font-semibold text-indigo-700"
+                >
+                  {item} → {domainOf(item)}
+                </button>
+              ))}
             </div>
           )}
 
-          {/* ERROR */}
-
-          {error && (
-            <div className="mb-5 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 font-medium">
-              {error}
-            </div>
-          )}
-
-          {/* BUTTONS */}
-
-          <div className="flex gap-3">
-            <button
-              type="button"
-              onClick={handleSaveProfile}
-              disabled={saving}
-              className="px-6 py-3 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 disabled:opacity-50 transition"
-            >
-              {saving ? "Saving..." : "Save Profile"}
-            </button>
-
-            <button
-              type="button"
-              onClick={handleCancel}
-              disabled={saving}
-              className="px-6 py-3 rounded-xl border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 transition"
-            >
-              Cancel
-            </button>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {Object.entries(BUCKETS).map(([title, info]) => {
+              const items = skills.filter((s) => domainOf(s) === title);
+              if (!items.length) return null;
+              return (
+                <div
+                  key={title}
+                  className="rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-3"
+                >
+                  <p className="mb-2 font-bold text-slate-800">
+                    {info.icon} {title}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {items.map((skill) => (
+                      <span
+                        key={skill}
+                        className={
+                          "rounded-full bg-gradient-to-r px-3 py-1.5 text-sm font-semibold text-white " +
+                          info.color
+                        }
+                      >
+                        {skill}
+                        <button
+                          type="button"
+                          aria-label={"Remove " + skill}
+                          onClick={() =>
+                            setSkills(skills.filter((s) => s !== skill))
+                          }
+                          className="ml-2 font-bold"
+                        >
+                          ×
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
           </div>
+        </div>
+
+        {/* COURSES */}
+        <div className={card}>
+          <h2 className="font-bold text-slate-900">
+            🎓 Courses / Certifications
+          </h2>
+          <form onSubmit={addCourse} className="mt-3 flex gap-3">
+            <input
+              value={newCourse}
+              onChange={(e) => setNewCourse(e.target.value)}
+              placeholder="e.g. React, Java DSA, AWS"
+              className={inputStyle}
+            />
+            <button className="rounded-xl bg-indigo-600 px-5 font-bold text-white">
+              Add
+            </button>
+          </form>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {courses.map((course) => (
+              <span
+                key={course}
+                className="rounded-full bg-purple-100 px-3 py-1.5 text-sm font-semibold text-purple-700"
+              >
+                🏅 {course}
+                <button
+                  type="button"
+                  aria-label={"Remove " + course}
+                  onClick={() =>
+                    setCourses(courses.filter((c) => c !== course))
+                  }
+                  className="ml-2 font-bold"
+                >
+                  ×
+                </button>
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {message && (
+          <p className="rounded-xl bg-green-100 p-3 font-bold text-green-700">
+            {message}
+          </p>
+        )}
+        {error && (
+          <p className="rounded-xl bg-red-100 p-3 font-bold text-red-700">
+            {error}
+          </p>
+        )}
+
+        <div className="flex gap-3">
+          <button
+            type="button"
+            onClick={save}
+            className="rounded-xl bg-indigo-600 px-6 py-3 font-bold text-white hover:bg-indigo-700"
+          >
+            Save Profile
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate("/dashboard")}
+            className="rounded-xl border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-700"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="ml-auto rounded-xl border border-red-200 bg-white px-6 py-3 font-semibold text-red-600 hover:bg-red-50"
+          >
+            Logout
+          </button>
         </div>
       </div>
     </div>

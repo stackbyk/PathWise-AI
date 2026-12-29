@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import {
   Menu,
   X,
+  Newspaper,
   UserCircle,
   LayoutDashboard,
   Target,
@@ -23,25 +24,14 @@ import { useTheme } from "../context/ThemeContext";
 
 function Navbar() {
   const { user, logout } = useAuth();
-
   const { isDark, toggleTheme } = useTheme();
-
   const navigate = useNavigate();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
-
-  /* =====================================================
-     USER DATA
-  ===================================================== */
 
   const displayName =
     user?.displayName?.trim() || user?.email?.split("@")[0] || "User";
-
-  /* =====================================================
-     LOGOUT
-  ===================================================== */
 
   const handleLogout = async () => {
     const result = await logout();
@@ -54,10 +44,6 @@ function Navbar() {
     }
   };
 
-  /* =====================================================
-     CLOSE MENUS
-  ===================================================== */
-
   const closeMobileMenu = () => {
     setMobileMenuOpen(false);
   };
@@ -65,10 +51,6 @@ function Navbar() {
   const handleProfileClick = () => {
     setProfileMenuOpen((previous) => !previous);
   };
-
-  /* =====================================================
-     THEME SWITCH
-  ===================================================== */
 
   const ThemeToggle = ({ mobile = false }) => {
     return (
@@ -79,26 +61,8 @@ function Navbar() {
         aria-pressed={isDark}
         className={
           mobile
-            ? `
-              flex w-full items-center
-              justify-between rounded-xl
-              border border-slate-200
-              bg-slate-50 px-3 py-3
-              transition-all duration-300
-              dark:border-slate-700
-              dark:bg-slate-900
-            `
-            : `
-              flex items-center gap-2
-              rounded-full border
-              border-slate-200
-              bg-slate-50 px-2 py-1.5
-              transition-all duration-300
-              hover:border-indigo-200
-              dark:border-slate-700
-              dark:bg-slate-900
-              dark:hover:border-indigo-700
-            `
+            ? "flex w-full items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 transition-all duration-300 dark:border-slate-700 dark:bg-slate-900"
+            : "flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-2 py-1.5 transition-all duration-300 hover:border-indigo-200 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-indigo-700"
         }
       >
         {mobile ? (
@@ -114,30 +78,17 @@ function Navbar() {
                 <p className="font-semibold text-slate-800 dark:text-slate-200">
                   {isDark ? "Dark Mode" : "Light Mode"}
                 </p>
-
                 <p className="text-xs text-slate-500 dark:text-slate-400">
                   Tap to switch theme
                 </p>
               </div>
             </div>
 
-            <div
-              className="
-                relative h-6 w-11
-                rounded-full
-                bg-slate-300
-                dark:bg-slate-700
-              "
-            >
+            <div className="relative h-6 w-11 rounded-full bg-slate-300 dark:bg-slate-700">
               <div
-                className={`
-                  absolute top-1 h-4 w-4
-                  rounded-full bg-white
-                  shadow-md
-                  transition-transform
-                  duration-300
-                  ${isDark ? "translate-x-6" : "translate-x-1"}
-                `}
+                className={`absolute top-1 h-4 w-4 rounded-full bg-white shadow-md transition-transform duration-300 ${
+                  isDark ? "translate-x-6" : "translate-x-1"
+                }`}
               />
             </div>
           </>
@@ -148,23 +99,11 @@ function Navbar() {
               className={isDark ? "text-slate-500" : "text-amber-500"}
             />
 
-            <div
-              className="
-                relative h-6 w-11
-                rounded-full
-                bg-slate-300
-                dark:bg-slate-700
-              "
-            >
+            <div className="relative h-6 w-11 rounded-full bg-slate-300 dark:bg-slate-700">
               <div
-                className={`
-                  absolute top-1 h-4 w-4
-                  rounded-full bg-white
-                  shadow-md
-                  transition-transform
-                  duration-300
-                  ${isDark ? "translate-x-6" : "translate-x-1"}
-                `}
+                className={`absolute top-1 h-4 w-4 rounded-full bg-white shadow-md transition-transform duration-300 ${
+                  isDark ? "translate-x-6" : "translate-x-1"
+                }`}
               />
             </div>
 
@@ -178,25 +117,17 @@ function Navbar() {
     );
   };
 
-  return (
-    <nav
-      className="
-        sticky top-0 z-[100] w-full
-        border-b border-slate-200
-        bg-white
-        shadow-sm
-        transition-colors duration-300
+  const navLinkClass =
+    "flex items-center gap-2 rounded-lg px-3 py-2 text-slate-700 transition hover:bg-indigo-50 hover:text-primary-600 dark:text-slate-300 dark:hover:bg-indigo-950/50 dark:hover:text-indigo-400";
 
-        dark:border-slate-800
-        dark:bg-slate-950
-      "
-    >
+  const mobileLinkClass =
+    "flex items-center gap-3 rounded-xl px-3 py-3 text-slate-700 transition hover:bg-indigo-50 hover:text-primary-600 dark:text-slate-300 dark:hover:bg-indigo-950/50 dark:hover:text-indigo-400";
+
+  return (
+    <nav className="sticky top-0 z-[100] w-full border-b border-slate-200 bg-white shadow-sm transition-colors duration-300 dark:border-slate-800 dark:bg-slate-950">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
-          {/* =================================================
-              LOGO
-          ================================================= */}
-
+          {/* LOGO */}
           <Link
             to="/"
             onClick={() => {
@@ -214,118 +145,49 @@ function Navbar() {
             </span>
           </Link>
 
-          {/* =================================================
-              DESKTOP NAVIGATION
-          ================================================= */}
-
+          {/* DESKTOP NAVIGATION */}
           <div className="hidden items-center gap-1 lg:flex">
-            <Link
-              to="/career-exploration"
-              className="
-                flex items-center gap-2 rounded-lg px-3 py-2
-                text-slate-700 transition
-                hover:bg-indigo-50
-                hover:text-primary-600
-
-                dark:text-slate-300
-                dark:hover:bg-indigo-950/50
-                dark:hover:text-indigo-400
-              "
-            >
+            <Link to="/career-exploration" className={navLinkClass}>
               <Target size={18} />
               Careers
             </Link>
 
-            <Link
-              to="/skill-assessment"
-              className="
-                flex items-center gap-2 rounded-lg px-3 py-2
-                text-slate-700 transition
-                hover:bg-indigo-50
-                hover:text-primary-600
-
-                dark:text-slate-300
-                dark:hover:bg-indigo-950/50
-                dark:hover:text-indigo-400
-              "
-            >
+            <Link to="/skill-assessment" className={navLinkClass}>
               <Brain size={18} />
               Assessment
             </Link>
 
-            <Link
-              to="/roadmap"
-              className="
-                flex items-center gap-2 rounded-lg px-3 py-2
-                text-slate-700 transition
-                hover:bg-indigo-50
-                hover:text-primary-600
-
-                dark:text-slate-300
-                dark:hover:bg-indigo-950/50
-                dark:hover:text-indigo-400
-              "
-            >
+            <Link to="/roadmap" className={navLinkClass}>
               <BookOpen size={18} />
               Roadmap
             </Link>
 
-            <Link
-              to="/recommendations"
-              className="
-                flex items-center gap-2 rounded-lg px-3 py-2
-                text-slate-700 transition
-                hover:bg-indigo-50
-                hover:text-primary-600
-
-                dark:text-slate-300
-                dark:hover:bg-indigo-950/50
-                dark:hover:text-indigo-400
-              "
-            >
+            <Link to="/recommendations" className={navLinkClass}>
               <Lightbulb size={18} />
               Recommendations
             </Link>
 
-            <Link
-              to="/badges"
-              className="
-                flex items-center gap-2 rounded-lg px-3 py-2
-                font-semibold text-slate-700 transition
-                hover:bg-indigo-50
-                hover:text-primary-600
-
-                dark:text-slate-300
-                dark:hover:bg-indigo-950/50
-                dark:hover:text-indigo-400
-              "
-            >
+            <Link to="/badges" className={`${navLinkClass} font-semibold`}>
               <Award size={18} />
               Badges
             </Link>
 
             <Link
               to="/arena"
-              className="
-                flex items-center gap-2 rounded-lg px-3 py-2
-                font-semibold text-slate-700 transition
-                hover:bg-yellow-50
-                hover:text-yellow-600
-
-                dark:text-slate-300
-                dark:hover:bg-yellow-950/40
-                dark:hover:text-yellow-400
-              "
+              className="flex items-center gap-2 rounded-lg px-3 py-2 font-semibold text-slate-700 transition hover:bg-yellow-50 hover:text-yellow-600 dark:text-slate-300 dark:hover:bg-yellow-950/40 dark:hover:text-yellow-400"
             >
               <Trophy size={18} />
               Arena
             </Link>
+
+            {/* ONLY ONE ARTICLES LINK */}
+            <Link to="/articles" className={`${navLinkClass} font-semibold`}>
+              <Newspaper size={18} />
+              Articles
+            </Link>
           </div>
 
-          {/* =================================================
-              DESKTOP RIGHT SIDE
-          ================================================= */}
-
+          {/* DESKTOP RIGHT SIDE */}
           <div className="hidden items-center gap-3 md:flex">
             <ThemeToggle />
 
@@ -336,19 +198,7 @@ function Navbar() {
                   onClick={handleProfileClick}
                   aria-label="Open profile menu"
                   aria-expanded={profileMenuOpen}
-                  className="
-                    flex items-center gap-2
-                    rounded-xl border
-                    border-transparent
-                    px-2 py-1.5
-                    transition
-
-                    hover:border-slate-200
-                    hover:bg-slate-50
-
-                    dark:hover:border-slate-700
-                    dark:hover:bg-slate-900
-                  "
+                  className="flex items-center gap-2 rounded-xl border border-transparent px-2 py-1.5 transition hover:border-slate-200 hover:bg-slate-50 dark:hover:border-slate-700 dark:hover:bg-slate-900"
                 >
                   <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-primary-600 text-white shadow-sm">
                     {user?.photoURL ? (
@@ -366,7 +216,6 @@ function Navbar() {
                     <p className="max-w-[130px] truncate text-sm font-semibold text-slate-800 dark:text-slate-200">
                       {displayName}
                     </p>
-
                     <p className="text-xs text-slate-500 dark:text-slate-400">
                       My Profile
                     </p>
@@ -374,36 +223,15 @@ function Navbar() {
 
                   <ChevronDown
                     size={16}
-                    className={`
-                      text-slate-500
-                      transition-transform
-                      dark:text-slate-400
-                      ${profileMenuOpen ? "rotate-180" : ""}
-                    `}
+                    className={`text-slate-500 transition-transform dark:text-slate-400 ${
+                      profileMenuOpen ? "rotate-180" : ""
+                    }`}
                   />
                 </button>
 
                 {profileMenuOpen && (
-                  <div
-                    className="
-                      absolute right-0 top-full mt-2
-                      w-72 overflow-hidden rounded-2xl
-                      border border-slate-200
-                      bg-white shadow-2xl
-
-                      dark:border-slate-700
-                      dark:bg-slate-900
-                    "
-                  >
-                    <div
-                      className="
-                        border-b border-slate-100
-                        bg-slate-50 px-4 py-4
-
-                        dark:border-slate-800
-                        dark:bg-slate-800
-                      "
-                    >
+                  <div className="absolute right-0 top-full mt-2 w-72 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900">
+                    <div className="border-b border-slate-100 bg-slate-50 px-4 py-4 dark:border-slate-800 dark:bg-slate-800">
                       <div className="flex items-center gap-3">
                         <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary-600 text-lg font-bold text-white">
                           {user?.photoURL ? (
@@ -421,7 +249,6 @@ function Navbar() {
                           <p className="truncate font-semibold text-slate-800 dark:text-slate-200">
                             {displayName}
                           </p>
-
                           <p className="truncate text-xs text-slate-500 dark:text-slate-400">
                             {user?.email}
                           </p>
@@ -432,24 +259,11 @@ function Navbar() {
                     <Link
                       to="/profile"
                       onClick={() => setProfileMenuOpen(false)}
-                      className="
-                        flex items-center gap-3
-                        px-4 py-3
-                        text-slate-700
-                        transition
-                        hover:bg-indigo-50
-                        hover:text-primary-600
-
-                        dark:text-slate-300
-                        dark:hover:bg-indigo-950/50
-                        dark:hover:text-indigo-400
-                      "
+                      className="flex items-center gap-3 px-4 py-3 text-slate-700 transition hover:bg-indigo-50 hover:text-primary-600 dark:text-slate-300 dark:hover:bg-indigo-950/50 dark:hover:text-indigo-400"
                     >
                       <UserCircle size={21} />
-
                       <div>
                         <p className="font-semibold">My Profile</p>
-
                         <p className="text-xs text-slate-500 dark:text-slate-400">
                           Edit your information
                         </p>
@@ -459,24 +273,11 @@ function Navbar() {
                     <Link
                       to="/dashboard"
                       onClick={() => setProfileMenuOpen(false)}
-                      className="
-                        flex items-center gap-3
-                        px-4 py-3
-                        text-slate-700
-                        transition
-                        hover:bg-indigo-50
-                        hover:text-primary-600
-
-                        dark:text-slate-300
-                        dark:hover:bg-indigo-950/50
-                        dark:hover:text-indigo-400
-                      "
+                      className="flex items-center gap-3 px-4 py-3 text-slate-700 transition hover:bg-indigo-50 hover:text-primary-600 dark:text-slate-300 dark:hover:bg-indigo-950/50 dark:hover:text-indigo-400"
                     >
                       <LayoutDashboard size={21} />
-
                       <div>
                         <p className="font-semibold">Dashboard</p>
-
                         <p className="text-xs text-slate-500 dark:text-slate-400">
                           View your progress
                         </p>
@@ -488,20 +289,11 @@ function Navbar() {
                     <button
                       type="button"
                       onClick={handleLogout}
-                      className="
-                        flex w-full items-center gap-3
-                        px-4 py-3 text-red-600
-                        transition
-                        hover:bg-red-50
-
-                        dark:hover:bg-red-950/40
-                      "
+                      className="flex w-full items-center gap-3 px-4 py-3 text-red-600 transition hover:bg-red-50 dark:hover:bg-red-950/40"
                     >
                       <LogOut size={21} />
-
                       <div className="text-left">
                         <p className="font-semibold">Logout</p>
-
                         <p className="text-xs text-red-400">
                           Sign out of PathWise AI
                         </p>
@@ -514,16 +306,7 @@ function Navbar() {
               <>
                 <Link
                   to="/login"
-                  className="
-                    px-4 py-2
-                    font-semibold
-                    text-slate-700
-                    transition
-                    hover:text-primary-600
-
-                    dark:text-slate-300
-                    dark:hover:text-indigo-400
-                  "
+                  className="px-4 py-2 font-semibold text-slate-700 transition hover:text-primary-600 dark:text-slate-300 dark:hover:text-indigo-400"
                 >
                   Login
                 </Link>
@@ -538,38 +321,21 @@ function Navbar() {
             )}
           </div>
 
-          {/* =================================================
-              MOBILE MENU BUTTON
-          ================================================= */}
-
+          {/* MOBILE MENU BUTTON */}
           <button
             type="button"
             onClick={() => {
               setMobileMenuOpen((previous) => !previous);
-
               setProfileMenuOpen(false);
             }}
             aria-label="Toggle navigation menu"
-            className="
-              rounded-lg p-2
-              text-slate-700
-              transition
-              hover:bg-slate-100
-
-              dark:text-slate-300
-              dark:hover:bg-slate-800
-
-              lg:hidden
-            "
+            className="rounded-lg p-2 text-slate-700 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 lg:hidden"
           >
             {mobileMenuOpen ? <X size={25} /> : <Menu size={25} />}
           </button>
         </div>
 
-        {/* =================================================
-            MOBILE MENU
-        ================================================= */}
-
+        {/* MOBILE MENU */}
         {mobileMenuOpen && (
           <div className="border-t border-slate-100 py-4 dark:border-slate-800 lg:hidden">
             <ThemeToggle mobile />
@@ -594,7 +360,6 @@ function Navbar() {
                       <p className="truncate font-semibold text-slate-800 dark:text-slate-200">
                         {displayName}
                       </p>
-
                       <p className="truncate text-xs text-slate-500 dark:text-slate-400">
                         {user?.email}
                       </p>
@@ -605,18 +370,7 @@ function Navbar() {
                 <Link
                   to="/career-exploration"
                   onClick={closeMobileMenu}
-                  className="
-                    flex items-center gap-3
-                    rounded-xl px-3 py-3
-                    text-slate-700
-                    transition
-                    hover:bg-indigo-50
-                    hover:text-primary-600
-
-                    dark:text-slate-300
-                    dark:hover:bg-indigo-950/50
-                    dark:hover:text-indigo-400
-                  "
+                  className={mobileLinkClass}
                 >
                   <Target size={20} />
                   Career Exploration
@@ -625,18 +379,7 @@ function Navbar() {
                 <Link
                   to="/skill-assessment"
                   onClick={closeMobileMenu}
-                  className="
-                    flex items-center gap-3
-                    rounded-xl px-3 py-3
-                    text-slate-700
-                    transition
-                    hover:bg-indigo-50
-                    hover:text-primary-600
-
-                    dark:text-slate-300
-                    dark:hover:bg-indigo-950/50
-                    dark:hover:text-indigo-400
-                  "
+                  className={mobileLinkClass}
                 >
                   <Brain size={20} />
                   Skill Assessment
@@ -645,18 +388,7 @@ function Navbar() {
                 <Link
                   to="/roadmap"
                   onClick={closeMobileMenu}
-                  className="
-                    flex items-center gap-3
-                    rounded-xl px-3 py-3
-                    text-slate-700
-                    transition
-                    hover:bg-indigo-50
-                    hover:text-primary-600
-
-                    dark:text-slate-300
-                    dark:hover:bg-indigo-950/50
-                    dark:hover:text-indigo-400
-                  "
+                  className={mobileLinkClass}
                 >
                   <BookOpen size={20} />
                   Roadmap
@@ -665,18 +397,7 @@ function Navbar() {
                 <Link
                   to="/recommendations"
                   onClick={closeMobileMenu}
-                  className="
-                    flex items-center gap-3
-                    rounded-xl px-3 py-3
-                    text-slate-700
-                    transition
-                    hover:bg-indigo-50
-                    hover:text-primary-600
-
-                    dark:text-slate-300
-                    dark:hover:bg-indigo-950/50
-                    dark:hover:text-indigo-400
-                  "
+                  className={mobileLinkClass}
                 >
                   <Lightbulb size={20} />
                   Recommendations
@@ -685,19 +406,7 @@ function Navbar() {
                 <Link
                   to="/badges"
                   onClick={closeMobileMenu}
-                  className="
-                    flex items-center gap-3
-                    rounded-xl px-3 py-3
-                    font-semibold
-                    text-slate-700
-                    transition
-                    hover:bg-indigo-50
-                    hover:text-primary-600
-
-                    dark:text-slate-300
-                    dark:hover:bg-indigo-950/50
-                    dark:hover:text-indigo-400
-                  "
+                  className={`${mobileLinkClass} font-semibold`}
                 >
                   <Award size={20} />
                   Badges
@@ -706,39 +415,26 @@ function Navbar() {
                 <Link
                   to="/arena"
                   onClick={closeMobileMenu}
-                  className="
-                    flex items-center gap-3
-                    rounded-xl px-3 py-3
-                    font-semibold
-                    text-slate-700
-                    transition
-                    hover:bg-yellow-50
-                    hover:text-yellow-600
-
-                    dark:text-slate-300
-                    dark:hover:bg-yellow-950/40
-                    dark:hover:text-yellow-400
-                  "
+                  className="flex items-center gap-3 rounded-xl px-3 py-3 font-semibold text-slate-700 transition hover:bg-yellow-50 hover:text-yellow-600 dark:text-slate-300 dark:hover:bg-yellow-950/40 dark:hover:text-yellow-400"
                 >
                   <Trophy size={20} />
                   Arena
                 </Link>
 
+                {/* ONLY ONE ARTICLES LINK IN MOBILE MENU */}
+                <Link
+                  to="/articles"
+                  onClick={closeMobileMenu}
+                  className={`${mobileLinkClass} font-semibold`}
+                >
+                  <Newspaper size={20} />
+                  Articles
+                </Link>
+
                 <Link
                   to="/profile"
                   onClick={closeMobileMenu}
-                  className="
-                    flex items-center gap-3
-                    rounded-xl px-3 py-3
-                    text-slate-700
-                    transition
-                    hover:bg-indigo-50
-                    hover:text-primary-600
-
-                    dark:text-slate-300
-                    dark:hover:bg-indigo-950/50
-                    dark:hover:text-indigo-400
-                  "
+                  className={mobileLinkClass}
                 >
                   <UserCircle size={20} />
                   My Profile
@@ -747,14 +443,7 @@ function Navbar() {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="
-                    flex w-full items-center gap-3
-                    rounded-xl px-3 py-3
-                    text-red-600
-                    transition
-                    hover:bg-red-50
-                    dark:hover:bg-red-950/40
-                  "
+                  className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-red-600 transition hover:bg-red-50 dark:hover:bg-red-950/40"
                 >
                   <LogOut size={20} />
                   Logout
@@ -765,16 +454,7 @@ function Navbar() {
                 <Link
                   to="/login"
                   onClick={closeMobileMenu}
-                  className="
-                    rounded-xl px-3 py-3
-                    font-semibold
-                    text-slate-700
-                    transition
-                    hover:bg-slate-100
-
-                    dark:text-slate-300
-                    dark:hover:bg-slate-800
-                  "
+                  className="rounded-xl px-3 py-3 font-semibold text-slate-700 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
                 >
                   Login
                 </Link>

@@ -7,6 +7,7 @@ import WisdomCards from "../components/WisdomCards";
 import Certificates from "../components/Certificates";
 import Chatbot, { SavedChats } from "../components/Chatbot";
 import CareerQuiz from "../components/CareerQuiz";
+import PlacementPrep from "../components/PlacementPrep";
 
 import {
   Target,
@@ -1699,31 +1700,7 @@ function Dashboard() {
           </div>
         </section>
         <Certificates name={displayName} />
-        {/* =================================================
-            RECENT ACHIEVEMENT
-        ================================================= */}
-
-        <section className="rounded-2xl border border-slate-100 bg-white p-6 shadow-md">
-          <div className="mb-4 flex items-center gap-3">
-            <Award className="text-yellow-500" size={25} />
-
-            <div>
-              <h2 className="text-xl font-bold">Recent Achievement</h2>
-
-              <p className="text-sm text-slate-500">
-                Keep going — you're making progress!
-              </p>
-            </div>
-          </div>
-
-          <div className="rounded-xl bg-yellow-50 p-4">
-            <p className="font-semibold text-yellow-800">🏆 First Steps</p>
-
-            <p className="mt-1 text-sm text-yellow-700">
-              Completed your first career assessment.
-            </p>
-          </div>
-        </section>
+        <PlacementPrep />
       </main>
     </div>
   );

@@ -26,6 +26,7 @@ import SkillGapAnalysis from "./pages/SkillGapAnalysis";
 import Badges from "./pages/Badges";
 import PlacementReadiness from "./pages/PlacementReadiness";
 import ResumeAnalyzer from "./pages/ResumeAnalyzer";
+import ArticlesPage from "./pages/ArticlesPage";
 
 // =========================================================
 // COMPONENTS
@@ -968,7 +969,18 @@ function App() {
                 </ProtectedRoute>
               }
             />
+            {/* =================================================
+    ARTICLES
+================================================= */}
 
+            <Route
+              path="/articles"
+              element={
+                <ProtectedRoute>
+                  <ArticlesPage />
+                </ProtectedRoute>
+              }
+            />
             {/* =================================================
                 BADGES
             ================================================= */}

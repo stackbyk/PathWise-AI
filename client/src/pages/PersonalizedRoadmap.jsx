@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 
 import "./PersonalizedRoadmap.css";
+import SkillResources from "../components/SkillResources";
 
 /* =========================================================
    CAREER ROADMAP DATA
@@ -2661,17 +2662,7 @@ function PersonalizedRoadmap() {
 
                         <p>{skill.description}</p>
 
-                        {skill.resource && (
-                          <button
-                            className="resource-button"
-                            onClick={() => openResource(skill.resource)}
-                            type="button"
-                          >
-                            <PlayCircle size={16} />
-                            Learn Resource
-                            <ExternalLink size={14} />
-                          </button>
-                        )}
+                        <SkillResources career={selectedCareer} skill={skill} />
                       </div>
 
                       <div className="skill-action">
@@ -2756,7 +2747,11 @@ function PersonalizedRoadmap() {
               View Your Badges
             </button>
 
-            <button className="back-btn" onClick={() => navigate("/dashboard")} type="button">
+            <button
+              className="back-btn"
+              onClick={() => navigate("/dashboard")}
+              type="button"
+            >
               Back to Dashboard
               <ArrowRight size={18} />
             </button>

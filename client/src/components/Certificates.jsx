@@ -40,6 +40,23 @@ const download = (name, module, sample) => {
   c.strokeStyle = "#d4a017";
   c.lineWidth = 4;
   c.strokeRect(68, 68, 1264, 854);
+  // watermark
+  c.save();
+  c.beginPath();
+  c.rect(70, 70, 1260, 850);
+  c.clip();
+  c.translate(700, 495);
+  c.rotate(-Math.PI / 6);
+  c.globalAlpha = 0.08;
+  c.fillStyle = "#4f46e5";
+  c.font = "bold 32px Arial";
+  c.textAlign = "center";
+  for (let y = -700; y <= 700; y += 130) {
+    for (let x = -1300; x <= 1300; x += 650) {
+      c.fillText(`PathWise AI • ${name}`, x + (y % 260 ? 325 : 0), y);
+    }
+  }
+  c.restore();
 
   c.textAlign = "center";
   const write = (text, y, font, color = "#1e293b") => {
